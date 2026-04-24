@@ -1,0 +1,17 @@
+import { Hono } from 'hono'
+import { cors } from 'hono/cors'
+import { logger } from 'hono/logger'
+
+const app = new Hono()
+
+app.use('*', logger())
+app.use('*', cors({
+  origin: 'http://localhost:3000', // your vite dev port
+}))
+
+app.get('/health', (c) => c.json({ ok: true }))
+
+export default {
+  port: 3001,
+  fetch: app.fetch,
+}
